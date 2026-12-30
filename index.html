@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Derek Nguyen | Web designer and CS student in Las Vegas</title>
+<meta name="description" content="Independent web designer and freelancer in Las Vegas, studying computer science at UNLV and working toward software development.">
+<meta name="author" content="Derek Nguyen"><meta name="theme-color" content="#0b0914">
+<meta property="og:type" content="website"><meta property="og:title" content="Derek Nguyen | Web designer and CS student in Las Vegas"><meta property="og:description" content="Independent web designer and freelancer in Las Vegas, studying computer science at UNLV and working toward software development.">
+<!-- After deployment: make og:image an absolute https URL and add og:url and a canonical link -->
+<meta property="og:image" content="og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Derek Nguyen, web designer and computer science student"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d46e8'/%3E%3Cpath d='M12 46V18h7q13 0 13 14T19 46zM37 46V18l15 28V18' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0914;--char:#14121d;--deep:#0e0c18;--text:#f6f4ff;--mute:#b9b4cc;--violet:#9d7bff;--line:1px solid #ffffff2b;--display:"Bricolage Grotesque",Impact,sans-serif;--pad:clamp(3.5rem,7vw,6.5rem);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:1.05rem/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,summary,.logo{font-family:var(--display);line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(2.6rem,6.5vw,6rem);text-transform:uppercase;line-height:.92;margin-bottom:2.5rem}
+h3{font-size:1.5rem;margin-bottom:.4rem}
+a{color:inherit}a:hover{color:var(--violet)}
+em{font-style:normal;color:var(--violet)}
+:focus-visible{outline:3px solid #c9b6ff;outline-offset:3px}
+ul,ol{list-style:none;padding:0}
+p{max-width:62ch}
+section{padding:var(--pad) 5vw;border-top:1px solid #ffffff12}
+.mute,dd{color:var(--mute)}
+.btn{display:inline-block;background:#6d46e8;color:#fff;border:1px solid #b9a3ff;border-radius:99px;box-shadow:0 0 28px #7c52ff66;padding:.85rem 1.5rem;font:600 1rem "Instrument Sans",sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{color:#fff;background:#7c58f0}
+.btn.ghost{background:#0b091499;border-color:var(--violet);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
+header{position:fixed;inset:0 0 auto;z-index:5;padding:.8rem 5vw;display:flex;justify-content:space-between;align-items:center}
+header.compact,header.open{background:#0b0914f2}
+.logo{font-weight:800;font-size:1.3rem;text-decoration:none;position:relative;z-index:2}
+nav{display:flex;gap:1.6rem;align-items:center}
+nav a{padding:.6rem 0;text-decoration:none}nav .btn{padding:.6rem 1.2rem}
+#menu{display:none;position:relative;z-index:2;min-width:88px;min-height:46px}
+.hero{min-height:100svh;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:6rem 5vw 3rem;border:0}
+.hero>:not(.art){position:relative}
+.hero h1{font-size:min(14vw,21svh);font-weight:800;text-transform:uppercase;line-height:.88;text-shadow:0 6px 40px #000}
+.hero p{font-size:1.2rem;max-width:44ch;margin-top:1.2rem}
+.art{position:absolute;inset:0;background:radial-gradient(60% 55% at 70% 35%,#5b2ee0aa,transparent 70%),radial-gradient(40% 40% at 15% 70%,#c0399f44,transparent 70%)}
+.art i{position:absolute;border:1px solid #b9a3ff66;background:linear-gradient(160deg,#2a1f55,#100d1e);border-radius:10px;box-shadow:0 0 60px #7c52ff44;transform:perspective(900px) rotateY(-18deg);width:34vw;height:34vh;right:8vw;top:16vh}
+.art i+i{width:18vw;height:24vh;right:36vw;top:30vh;transform:perspective(900px) rotateY(22deg)}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask span{display:block;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.mask+.mask span{animation-delay:.12s}
+@keyframes up{from{transform:translateY(105%)}}
+.stage{display:grid;grid-template-columns:1fr 5fr;gap:3vw}
+.counter{position:sticky;top:35vh;align-self:start;height:1em;overflow:hidden;font:800 min(9vw,9rem)/1 var(--display)}
+.counter div{transition:transform .5s}.counter span{display:block;height:1em}
+.work article{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;padding:2rem 0;border-top:var(--line);min-width:0}
+.shot{aspect-ratio:16/10;border-radius:14px;background:linear-gradient(145deg,var(--c),var(--char) 80%);display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem;font:800 clamp(1.6rem,3vw,2.8rem)/1 var(--display);text-transform:uppercase}
+.shot small{font:400 .8rem "Instrument Sans",sans-serif;text-transform:none}
+.work h3{font-size:clamp(1.8rem,3vw,2.6rem);text-transform:uppercase}
+.kind{color:var(--violet);font-weight:600}
+summary{cursor:pointer;color:var(--violet);padding:.8rem 0;font-size:1.1rem}
+dt{font-weight:600}dd{margin-bottom:.5rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+#services{background:radial-gradient(60% 50% at 85% 50%,#5b2ee033,transparent 70%),var(--deep)}
+.rows{counter-reset:s;border-bottom:var(--line)}
+.rows details{border-top:var(--line);counter-increment:s}
+.rows summary{color:var(--text);font-size:clamp(1.5rem,3.6vw,3rem);font-weight:800;text-transform:uppercase;display:flex;gap:1.5rem;align-items:center;padding:1.4rem 0;list-style:none}
+.rows summary::before{content:"0" counter(s);color:var(--violet);min-width:2.2ch}
+.rows summary::after{content:"+";margin-left:auto;color:var(--violet)}
+.rows [open] summary::after{content:"\2212"}
+.rows p{padding:0 0 1.5rem}
+#about{background:radial-gradient(50% 50% at 15% 50%,#c0399f1f,transparent 70%),var(--bg)}
+.duties{list-style:disc;padding-left:1.2rem;margin-top:.5rem}
+.lead{font-size:1.35rem;margin-bottom:1rem}
+.jobs>li{display:grid;grid-template-columns:14rem 1fr;gap:2rem;padding:1.5rem 0;border-top:var(--line)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:3rem}
+.skills div{border-top:2px solid var(--violet);padding-top:1rem}
+#process{background:var(--deep)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);counter-reset:p}
+.steps li{counter-increment:p;position:relative;border-top:2px solid var(--violet);padding:2.8rem 1.5rem 0 0}
+.steps li::before{content:counter(p);position:absolute;top:-1.6rem;width:3.1rem;height:3.1rem;border-radius:50%;background:var(--violet);color:var(--bg);display:grid;place-items:center;font:800 1.4rem var(--display)}
+.cta{min-height:80svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:radial-gradient(60% 70% at 75% 60%,#5b2ee0aa,transparent 70%),var(--bg)}
+.cta h2{font-size:clamp(3.5rem,13vw,13rem)}
+#contact{background:radial-gradient(60% 50% at 30% 50%,#5b2ee033,transparent 70%),var(--bg)}
+#contact h2{font-size:clamp(2.4rem,4.5vw,4.5rem)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{font-weight:600;display:block}
+input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--char);padding:.7rem;border:1px solid #ffffff55;border-radius:8px;margin-top:.25rem}
+[aria-invalid=true]{border-color:#ff8fa3}
+label small{display:block;color:#ff8fa3;font-weight:400}
+.wide{grid-column:1/-1}
+footer{padding:3rem 5vw;border-top:var(--line);display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
+@media(max-width:1050px){
+#menu{display:block}
+header nav{display:none}
+header nav.open{display:flex;position:fixed;inset:0;overflow-y:auto;background:var(--bg);flex-direction:column;justify-content:safe center;align-items:flex-start;padding:5rem 8vw 2rem;gap:.3rem}
+nav.open a:not(.btn){font:800 clamp(2rem,7vh,4rem)/1.1 var(--display);text-transform:uppercase}
+.split{grid-template-columns:1fr}
+.counter{display:none}.stage{display:block}
+.steps{display:block;margin-left:1.5rem}
+.steps li{border-top:0;border-left:2px solid var(--violet);padding:0 0 2rem 3rem}
+.steps li::before{top:0;left:-1.6rem}
+}
+@media(max-width:800px){
+.work article,form,.skills,.jobs>li{grid-template-columns:1fr;gap:1rem}
+.hero h1{font-size:19vw}
+.art i{width:74vw;height:30svh;right:-12vw;top:13svh}.art i+i{width:36vw;height:20svh;right:56vw;top:27svh}
+.hero .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Derek Nguyen","jobTitle":"Independent web designer","email":"mailto:dereknnguyenn@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV"}}</script>
+</head>
+<body>
+<header>
+<a class="logo" href="#home">Derek Nguyen</a>
+<button id="menu" class="btn ghost" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#process">Process</a><a class="btn" href="#contact">Start a project</a></nav>
+</header>
+<main>
+<section class="hero" id="home">
+<div class="art" aria-hidden="true"><i></i><i></i></div>
+<h1><span class="mask"><span>Derek</span></span><span class="mask"><span><em>Nguyen</em></span></span></h1>
+<div class="late"><p>I’m a Las Vegas freelancer who designs and builds websites for businesses. I’m also studying computer science at UNLV and working toward software development.</p>
+<div class="row"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#work">View my work</a></div></div>
+</section>
+<section class="work" id="work">
+<h2>Selected <em>work</em></h2><p class="mute" style="margin:-1.2rem 0 2rem">Game Hub is a personal project. Concept projects are fictional client websites I created for my portfolio, not commissioned work.</p>
+<div class="stage"><div class="counter" aria-hidden="true"><div id="count"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div></div><div id="projects"></div></div>
+</section>
+
+<section id="services">
+<h2>What I can do<br>for you</h2>
+<div class="rows"><details><summary>Website design</summary><p>A layout and visual identity shaped around your business, your audience and what visitors need to do.</p></details><details><summary>Website development</summary><p>A responsive website that works on phones, tablets and desktops.</p></details><details><summary>Landing pages</summary><p>One focused page that leads visitors to inquire or book.</p></details><details><summary>Redesigns</summary><p>Clearer navigation and a stronger identity for the site you already have.</p></details><details><summary>Maintenance and support</summary><p>Content updates, troubleshooting and support for your website.</p></details></div>
+</section>
+<section class="split" id="about">
+<h2>You work <em>directly</em> with me.</h2>
+<div><p class="lead">I’m Derek, a web designer based in Las Vegas. The person you talk to is the person designing and building your site.</p>
+<p>Years in customer support, scheduling and restaurant service taught me to listen, follow up and stay organized when things get busy. I’m pursuing a B.S. in Computer Science at the University of Nevada, Las Vegas, with an eye on software development.</p>
+<p class="row"><span class="mute">Resume, GitHub profile and LinkedIn links coming soon.</span></p><div class="row" id="profiles"></div></div>
+</section>
+<section id="experience">
+<h2>Experience</h2>
+<ol class="jobs" reversed><li><p class="mute">January 2026 to present</p><div><h3>Independent Web Designer / Freelancer</h3><p class="kind">Independent</p><ul class="duties"><li>Design and build websites independently</li><li>Communicate with prospective clients and respond to project inquiries</li><li>Explain technical details, troubleshoot issues and provide website support</li></ul></div></li><li><p class="mute">January 2025 to December 2025</p><div><h3>Customer Scheduling & Digital Assistant</h3><p class="kind">Quirk Auto Dealers</p><ul class="duties"><li>Handled approximately 100+ customer inquiries daily</li><li>Scheduled around 2–3 appointments per day</li><li>Managed customer records in VinSolutions</li><li>Handled appointment follow-ups and digital communications</li></ul></div></li><li><p class="mute">January 2024 to December 2024</p><div><h3>Customer & CRM Support Specialist</h3><p class="kind">222</p><ul class="duties"><li>Supported customers by phone, email and chat</li><li>Managed support queues independently</li><li>Used CRM systems including Salesforce and Zendesk</li><li>Followed established procedures</li></ul></div></li><li><p class="mute">December 2023 to December 2024</p><div><h3>Server</h3><p class="kind">The Boiling Crab</p><ul class="duties"><li>Managed 50+ tables per shift</li><li>Provided customer service and handled complaints and payments</li><li>Helped train staff and maintained service standards</li></ul></div></li><li><p class="mute">December 2021 to December 2023</p><div><h3>Host / Busser / To-Go Cashier</h3><p class="kind">The Boiling Crab</p><ul class="duties"><li>Managed guest seating and the lobby</li><li>Handled to-go orders and payments</li><li>Cleaned and reset tables</li><li>Supported different front-of-house duties</li></ul></div></li></ol>
+<div class="skills"><div><h3>Technical tools</h3><ul><li>Salesforce</li><li>Zendesk</li><li>VinSolutions</li><li>Microsoft 365</li></ul></div><div><h3>Professional skills</h3><ul><li>Data entry, about 100 WPM</li><li>Customer support and communication</li><li>CRM management and follow-ups</li><li>Scheduling and organization</li><li>Complaint resolution</li><li>POS and payment processing</li><li>Multitasking</li></ul></div><div><h3>Development and certifications</h3><ul><li>Game Hub: JavaScript, Vite</li><li>Interests: software development and engineering, data analysis, quantitative fields</li><li>Intercultural Skills, Global Career Accelerator</li><li>CPR: previously certified, renewal needed</li></ul></div></div>
+</section>
+<section id="process">
+<h2>From first call<br>to launch</h2>
+<ol class="steps">
+<li><h3>Discovery</h3>We talk through your business, audience and goals.</li>
+<li><h3>Design</h3>You see the visual direction and page layouts.</li>
+<li><h3>Development</h3>I build the site and its features.</li>
+<li><h3>Refinement</h3>We review, test and polish.</li>
+<li><h3>Launch</h3>The finished site is prepared to go live.</li>
+</ol>
+</section>
+
+<section class="cta" aria-labelledby="cta-h">
+<h2 id="cta-h">Let’s build<br><em>your site.</em></h2>
+<p class="lead">Tell me what your business does and what your website needs to do.</p>
+<div class="row"><a class="btn" href="#contact">Start a project</a></div>
+</section>
+<section class="split" id="contact">
+<div><h2>Tell me about your project.</h2>
+<p>Prefer email? <a id="email" href="mailto:dereknnguyenn@gmail.com">dereknnguyenn@gmail.com</a><br>Las Vegas, Nevada</p>
+<p class="row"><button class="btn ghost" id="copy" type="button">Copy email</button></p></div>
+<form novalidate>
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Business name (optional)<input name="business" autocomplete="organization"></label>
+<label>Current website (optional)<input name="url" type="url" placeholder="https://"></label>
+<label>Type of website<select name="type" required><option value="">Choose one</option><option>Business website</option><option>Landing page</option><option>Redesign</option><option>Something else</option></select></label>
+<label>Approximate budget (optional)<input name="budget" placeholder="A range is fine"></label>
+<label class="wide">Project description<textarea name="about" rows="4" required></textarea></label>
+<label class="wide">Desired launch date (optional)<input name="date" type="date"></label>
+<div class="wide"><button class="btn">Draft email</button><p class="mute">This opens a draft in your email app. Nothing is sent until you send it there.</p><p id="status" role="status" class="row"></p></div>
+</form>
+</section>
+</main>
+<footer><span class="logo">Derek Nguyen</span><span><a href="#work">Work</a> &nbsp; <a href="#services">Services</a> &nbsp; <a href="#contact">Contact</a></span><span>© <span id="year"></span> Derek Nguyen</span></footer>
+<script>
+const ENDPOINT = ""; // paste your form service URL here
+const $ = s => document.querySelector(s);
+$("#year").textContent = new Date().getFullYear();
+
+// Add real URLs here to show profile links. Leave empty until confirmed.
+const PROFILES = { Resume: "", GitHub: "", LinkedIn: "" };
+const added = Object.entries(PROFILES).filter(([, u]) => u);
+$("#profiles").innerHTML = added.map(([n, u]) => `<a class="btn ghost" href="${u}">${n}</a>`).join("");
+if (added.length) $("#profiles").previousElementSibling.remove();
+
+// Edit projects here: name, label, description, color, built with, link
+const projects = [
+ ["Game Hub","Personal project","A browser-game hub that sorts web games into categories and launches each from a card. Each game stays a separate project.","#5b3fd6","JavaScript, Vite, Node.js tooling","https://github.com/DerekNNguyen/game-hub"],
+ ["Atelier Noir","Concept project","An architecture studio website with project pages, journal articles and contact functionality.","#6b6478"],
+ ["Nexora","Concept project","Project summary coming soon.","#2b45ff"],
+ ["Volt Fitness","Concept project","A website built around a fitness theme.","#8a7a12"],
+ ["Pollitos Aguas","Concept project","A restaurant and street food site focused on menu discovery, event bookings and local search.","#b0306f"]
+];
+$("#projects").innerHTML = projects.map(([n,k,d,col,tech,url],i) => `<article data-i="${i}">
+<div class="shot" style="--c:${col}" aria-hidden="true">${n}<small>Screenshot coming soon</small></div>
+<div><p class="kind">${k}</p><h3>${n}</h3><p class="mute">${d}</p>${tech ? `<p><b>Built with:</b> ${tech}</p>` : ""}${url ? `<p class="row"><a class="btn ghost" href="${url}" target="_blank" rel="noopener">View code on GitHub</a></p>` : ""}</div></article>`).join("");
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $("#count").style.transform = `translateY(-${e.target.dataset.i}em)`; }), { rootMargin: "-45% 0px -45% 0px" });
+document.querySelectorAll(".work article").forEach(a => seen.observe(a));
+
+const menu = $("#menu"), nav = $("#nav"), head = $("header");
+const outside = [$("main"), $("footer"), $(".logo")];
+const isOpen = () => nav.classList.contains("open");
+const setMenu = open => { nav.classList.toggle("open", open); head.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); menu.textContent = open ? "Close" : "Menu"; document.body.style.overflow = open ? "hidden" : ""; outside.forEach(el => el.inert = open); };
+menu.onclick = () => { setMenu(!isOpen()); if (isOpen()) nav.querySelector("a").focus(); };
+nav.onclick = e => { if (e.target.closest("a")) setMenu(false); };
+addEventListener("keydown", e => {
+  if (!isOpen()) return;
+  if (e.key === "Escape") { setMenu(false); return menu.focus(); }
+  if (e.key !== "Tab") return;
+  const items = [menu, ...nav.querySelectorAll("a")];
+  const next = (items.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+  e.preventDefault(); items[next].focus();
+});
+const onScroll = () => head.classList.toggle("compact", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+matchMedia("(max-width:1050px)").addEventListener("change", () => setMenu(false));
+
+$("#copy").onclick = async e => {
+  const btn = e.target;
+  try { await navigator.clipboard.writeText($("#email").textContent); btn.textContent = "Email copied"; }
+  catch { btn.textContent = "Select the address to copy it"; }
+};
+
+const form = $("form"), status = $("#status");
+form.elements.date.min = new Date().toLocaleDateString("en-CA");
+const check = f => {
+  f.parentNode.querySelector("small")?.remove();
+  const bad = !f.checkValidity() || (f.required && !f.value.trim());
+  f.setAttribute("aria-invalid", bad);
+  if (bad) f.insertAdjacentHTML("afterend", `<small id="err-${f.name}">${f.type === "email" ? "Enter an email like name@site.com" : f.type === "url" ? "Enter a full address starting with https://" : f.type === "date" ? "Choose today or a later date" : f.name === "type" ? "Choose a website type" : "Fill in this field"}</small>`);
+  bad ? f.setAttribute("aria-describedby", "err-" + f.name) : f.removeAttribute("aria-describedby");
+  return bad;
+};
+const fields = [...form.elements].filter(f => f.name);
+fields.forEach(f => f.addEventListener("input", () => { status.textContent = ""; if (f.getAttribute("aria-invalid") === "true") check(f); }));
+form.onsubmit = async e => {
+  e.preventDefault();
+  const bad = fields.filter(check);
+  if (bad.length) return bad[0].focus();
+  if (!ENDPOINT) {
+    const body = fields.filter(f => f.value).map(f => `${f.parentNode.firstChild.textContent.replace(" (optional)", "")}: ${f.value}`).join("\n");
+    location.href = `mailto:${$("#email").textContent}?subject=${encodeURIComponent("Website inquiry from " + form.elements.name.value)}&body=${encodeURIComponent(body)}`;
+    return status.textContent = "Not sent yet. Send the draft from your email app. If none opened, email me directly.";
+  }
+  const btn = form.querySelector("button");
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const r = await fetch(ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    if (!r.ok) throw 0;
+    form.reset(); status.textContent = "Inquiry sent.";
+  } catch { status.textContent = "Couldn’t send. Try again or use email."; }
+  btn.disabled = false; btn.textContent = "Send inquiry";
+};
+if (ENDPOINT) { form.querySelector("button").textContent = "Send inquiry"; form.querySelector("button + p").remove(); }
+</script>
+</body>
+</html>
